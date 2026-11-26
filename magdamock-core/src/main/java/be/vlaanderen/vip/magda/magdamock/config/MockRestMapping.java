@@ -9,7 +9,8 @@ import be.vlaanderen.vip.magda.magdamock.config.rest.RestQueryParameter;
 import java.util.List;
 
 public record MockRestMapping(List<String> folderPath,
-                              List<RestParameter> restParameters,
+                              List<RestParameter> folderRestParameters,
+                              List<RestParameter> fileRestParameters,
                               String url, String method, Integer priority,
                               boolean defaultOnly, MissingParameterConfiguration missingParameterConfiguration) {
     public static final List<MockRestMapping> MAPPINGS = List.of(
@@ -22,7 +23,7 @@ public record MockRestMapping(List<String> folderPath,
             new MockRestMapping(List.of("v1", "mobility", "registrations", "get", "vin"), List.of(RestQueryParameter.of("vin"), RestQueryParameter.of("unifier")), "/v1/mobility/registrations", "GET", 42),
             new MockRestMapping(List.of("v1", "mobility", "registrations", "get", "nationalNr"), List.of(RestQueryParameter.of("nationalNr")), "/v1/mobility/registrations", "GET", 43),
             new MockRestMapping(List.of("v1", "mobility", "registrations", "get", "companyNr"), List.of(RestQueryParameter.of("companyNr")), "/v1/mobility/registrations", "GET", 44),
-            new MockRestMapping(List.of("v1", "mobility", "registrations", "get"), List.of(), "/v1/mobility/registrations", "GET", 50, true, MissingParameterConfiguration.EmptyString),
+            new MockRestMapping(List.of("v1", "mobility", "registrations", "get"), List.of(), List.of(), "/v1/mobility/registrations", "GET", 50, true, MissingParameterConfiguration.EmptyString),
 
             // Organisaties.verenigingen
             new MockRestMapping(List.of("v1", "organisaties", "verenigingen", "verenigingen", "zoeken", "get"), List.of(RestQueryParameter.of("q")), "/v1/organisaties/verenigingen/verenigingen/zoeken", "GET", 40),
@@ -52,6 +53,7 @@ public record MockRestMapping(List<String> folderPath,
 
             // Persoon
             new MockRestMapping(List.of("v1", "persoon", "handtekeningen", "get"), List.of(RestHeaderParameter.of("x-insz")), "/v1/persoon/handtekeningen", "GET"),
+            new MockRestMapping(List.of("v1", "persoon", "personen", "get"), List.of(RestQueryParameter.of("source")), List.of(RestHeaderParameter.of("x-insz")), "/v1/persoon/personen", "GET", 50, false, MissingParameterConfiguration.EmptyString),
 
             // SocZek HandicapVolledigeDossiers
             new MockRestMapping(List.of("v1", "socZek", "handicap", "volledigeDossiers", "get"), List.of(RestQueryParameter.of("rrnr")), "/v1/socZek/handicap/volledigeDossiers", "GET"),
@@ -126,15 +128,15 @@ public record MockRestMapping(List<String> folderPath,
     // url parameters should be marked with {parameterName}
     // priority: when set, overrides the default calculated priority (lower number = higher precedence in WireMock)
     public MockRestMapping(List<String> folderPath, List<RestParameter> restParameters, String url, String method) {
-        this(folderPath, restParameters, url, method, 66, false, MissingParameterConfiguration.EmptyString);
+        this(folderPath, List.of(), restParameters, url, method, 66, false, MissingParameterConfiguration.EmptyString);
     }
 
     public MockRestMapping(List<String> folderPath, List<RestParameter> restParameters, String url, String method, Integer priority) {
-        this(folderPath, restParameters, url, method, priority, false, MissingParameterConfiguration.EmptyString);
+        this(folderPath, List.of(), restParameters, url, method, priority, false, MissingParameterConfiguration.EmptyString);
     }
 
     public MockRestMapping(List<String> folderPath, List<RestParameter> restParameters, String url, String method, boolean defaultOnly) {
-        this(folderPath, restParameters, url, method, 66, defaultOnly, MissingParameterConfiguration.EmptyString);
+        this(folderPath, List.of(), restParameters, url, method, 66, defaultOnly, MissingParameterConfiguration.EmptyString);
     }
 
     public String toPath() {
