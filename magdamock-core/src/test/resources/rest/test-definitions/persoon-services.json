@@ -22,5 +22,39 @@
     "expectedMessage": "persoon handtekeningen",
     "expectedMappingType": "default",
     "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/persoon/personen",
+    "query": "source=RR",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "x-insz": "84691585173"
+    },
+    "expectedMessage": "persoon personen",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/persoon/personen",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "x-insz": "84691585199"
+    },
+    "expectedMessage": "persoon personen",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/persoon/personen",
+    "query": "source=RR",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {},
+    "expectedMessage": "persoon personen source default",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/json"
   }
 ]

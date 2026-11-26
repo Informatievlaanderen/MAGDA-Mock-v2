@@ -24,10 +24,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 @Slf4j
 @AllArgsConstructor
@@ -52,19 +54,20 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
             List<Path> fileNameOptions = new ArrayList<>();
             List<Path> defaultNameOptions = new ArrayList<>();
             for (MockRestMapping mockRestMapping : mockRestMappingList) {
-                List<String> fileParts = getUrlAndQueryParameters(request, mockRestMapping);
+                List<String> fileParts = getUrlAndQueryParameters(request, mockRestMapping.fileRestParameters());
+                List<String> folderParts = getUrlAndQueryParameters(request, mockRestMapping.folderRestParameters());
                 if (!mockRestMapping.defaultOnly()) {
                     if (mockRestMapping.missingParameterConfiguration().equals(MissingParameterConfiguration.EmptyString)) {
-                        fileNameOptions.addAll(determineFilenameOptions(fileParts, mockRestMapping));
+                        fileNameOptions.addAll(determineFilenameOptions(folderParts, fileParts, mockRestMapping));
                     } else {
-                        fileNameOptions.addAll(determineFilenameOptionsWithWildcardBlanks(fileParts, mockRestMapping));
+                        fileNameOptions.addAll(determineFilenameOptionsWithWildcardBlanks(folderParts, fileParts, mockRestMapping));
                     }
                 }
-                defaultNameOptions.addAll(determineDefaultOptions(fileParts, mockRestMapping));
+                defaultNameOptions.addAll(determineDefaultOptions(folderParts, fileParts, mockRestMapping));
             }
             if (mockRestMappingList.size() == 1) {
                 defaultNameOptions.add(filesRoot.resolve(mockRestMappingList.getFirst().toPath())
-                                .resolve("default.json")
+                        .resolve("default.json")
                 );
             }
             fileNameOptions.addAll(defaultNameOptions);
@@ -124,23 +127,32 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
         }
     }
 
-    private List<Path> determineDefaultOptions(List<String> fileParts, MockRestMapping mockRestMapping) {
+    private List<Path> determineDefaultOptions(List<String> folderPaths, List<String> fileParts, MockRestMapping mockRestMapping) {
+        List<Path> fileOptions = new ArrayList<>();
         long count = fileParts.stream().filter(filePart -> filePart != null && !filePart.isEmpty()).count();
         boolean isDefault = mockRestMapping.defaultOnly();
         if (isDefault || count >= 1) {
-            return List.of(
-                    filesRoot.resolve(mockRestMapping.toPath())
-                            .resolve("default.json")
+            fileOptions.add(filesRoot.resolve(mockRestMapping.toPath())
+                    .resolve(pathFromStringList(folderPaths))
+                    .resolve("default.json")
             );
         }
-        return List.of();
+        List<String> copyFolderPaths = new ArrayList<>(folderPaths);
+        while (!copyFolderPaths.isEmpty()) {
+            fileOptions.add(filesRoot.resolve(mockRestMapping.toPath())
+                    .resolve(pathFromStringList(folderPaths))
+                    .resolve("default.json")
+            );
+            copyFolderPaths.removeLast();
+        }
+        return fileOptions;
     }
 
-    private List<String> getUrlAndQueryParameters(Request request, MockRestMapping mockRestMapping) {
+    private List<String> getUrlAndQueryParameters(Request request, List<RestParameter> restParameterList) {
         List<String> fileParts = new ArrayList<>();
         List<RestParameter> keys = new ArrayList<>();
 
-        for (RestParameter restParameter : mockRestMapping.restParameters()) {
+        for (RestParameter restParameter : restParameterList) {
             String key = restParameter.getValue();
             keys.add(restParameter);
             switch (restParameter.getType()) {
@@ -175,7 +187,7 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
         }
 
         Map<String, String> restParameters = new HashMap<>();
-        for (int i = 0; i < keys.size(); i++){
+        for (int i = 0; i < keys.size(); i++) {
             RestParameter key = keys.get(i);
             String value = fileParts.get(i);
             restParameters.put(String.format("%s (%s)", key.getValue(), key.getType()), value);
@@ -184,6 +196,7 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
         log.debug("MappingKeys are {}", restParameters);
 
         return fileParts.stream()
+                .map(s -> Optional.ofNullable(s).orElse(""))
                 .map(s ->
                         URLEncoder.encode(s, StandardCharsets.UTF_8)
                                 .replace("+", "%20")
@@ -191,7 +204,7 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
                 .toList();
     }
 
-    private List<Path> determineFilenameOptions(List<String> fileParts, MockRestMapping mockRestMapping) {
+    private List<Path> determineFilenameOptions(List<String> folderPaths, List<String> fileParts, MockRestMapping mockRestMapping) {
         List<String> fileNames = new ArrayList<>();
         if (!mockRestMapping.defaultOnly()) {
             List<String> filenameParts = new ArrayList<>(fileParts);
@@ -206,11 +219,12 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
         return fileNames.stream().map(
                 fileName -> filesRoot
                         .resolve(mockRestMapping.toPath())
+                        .resolve(pathFromStringList(folderPaths))
                         .resolve(fileName + ".json")
         ).toList();
     }
 
-    private List<Path> determineFilenameOptionsWithWildcardBlanks(List<String> fileParts, MockRestMapping mockRestMapping) {
+    private List<Path> determineFilenameOptionsWithWildcardBlanks(List<String> folderPaths, List<String> fileParts, MockRestMapping mockRestMapping) {
         List<String> fileNames = new ArrayList<>();
         if (!mockRestMapping.defaultOnly()) {
             int i = 1 << fileParts.size();
@@ -237,8 +251,17 @@ public class MagdaRestFileResponseTransformer implements ResponseDefinitionTrans
         return fileNames.stream().map(
                 fileName -> filesRoot
                         .resolve(mockRestMapping.toPath())
+                        .resolve(pathFromStringList(folderPaths))
                         .resolve(fileName + ".json")
         ).toList();
+    }
+
+    private Path pathFromStringList(List<String> elements) {
+        Path returnValue = Path.of("");
+        for (String element : elements) {
+            returnValue = returnValue.resolve(element);
+        }
+        return returnValue;
     }
 
     @Override
