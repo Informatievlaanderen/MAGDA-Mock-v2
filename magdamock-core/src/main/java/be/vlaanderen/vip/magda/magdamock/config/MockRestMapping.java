@@ -129,7 +129,8 @@ public record MockRestMapping(List<String> folderPath,
             //roadvignette
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "partners", "me", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/partners/me", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials", "GET"),
-            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/deposits", "GET")
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/deposits", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestBodyParameter.of("amount")), "/v1/mobiliteit/roadvignette/financials/deposits", "POST")
     );
 
     // url parameters should be marked with {parameterName}
