@@ -121,8 +121,10 @@ public record MockRestMapping(List<String> folderPath,
             new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get", "plateNr"), List.of(RestQueryParameter.of("plateNr")), "/v1/mobility/registrationsTitular", "GET"),
             new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get", "plateUID"), List.of(RestQueryParameter.of("plateUID")), "/v1/mobility/registrationsTitular", "GET"),
             new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get", "vin"), List.of(RestQueryParameter.of("vin"), RestQueryParameter.of("unifier")), "/v1/mobility/registrationsTitular", "GET"),
-            new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get"), List.of(), "/v1/mobility/registrationsTitular", "GET", true)
+            new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get"), List.of(), "/v1/mobility/registrationsTitular", "GET", true),
 
+            //voertuigkenmerken
+            new MockRestMapping(List.of("v1", "mobility", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobility/voertuigkenmerken", "GET")
     );
 
     // url parameters should be marked with {parameterName}
