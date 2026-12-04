@@ -61,7 +61,8 @@ class RestServicesTest {
                                 ),
                                 c.expectedMessage(),
                                 c.expectedMappingType(),
-                                c.expectedContentTypeHeader()
+                                c.expectedContentTypeHeader(),
+                                c.expectedStatus() == null ? 200 : c.expectedStatus()
                         ));
             } catch (IOException e) {
                 throw new IllegalStateException("Unable to load REST service arguments from JSON", e);
@@ -74,6 +75,10 @@ class RestServicesTest {
 
         static Stream<Arguments> allMobilityServices() {
             return allRestServices("rest/test-definitions/mobility-services.json");
+        }
+
+        static Stream<Arguments> allMobiliteitServices() {
+            return allRestServices("rest/test-definitions/mobiliteit-services.json");
         }
 
         static Stream<Arguments> allOrganisatiesServices() {
@@ -117,9 +122,10 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         @ParameterizedTest
@@ -129,9 +135,10 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         @ParameterizedTest
@@ -141,9 +148,10 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         @ParameterizedTest
@@ -153,9 +161,23 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
+        }
+
+        @ParameterizedTest
+        @MethodSource("allMobiliteitServices")
+        @SneakyThrows
+        void testMobiliteitRestService(
+                MagdaMockRestHandler.MockRestRequest mockRestRequest,
+                String expectedMessage,
+                String expectedMappingType,
+                String expectedContentTypeHeader,
+                int expectedStatus
+        ) {
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         @ParameterizedTest
@@ -165,9 +187,10 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         @ParameterizedTest
@@ -177,9 +200,10 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         @ParameterizedTest
@@ -189,16 +213,18 @@ class RestServicesTest {
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) {
-            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader);
+            testRestService(mockRestRequest, expectedMessage, expectedMappingType, expectedContentTypeHeader, expectedStatus);
         }
 
         void testRestService(
                 MagdaMockRestHandler.MockRestRequest mockRestRequest,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                int expectedStatus
         ) throws Exception {
             Map<String, String> headers = new HashMap<>(mockRestRequest.headers());
             headers.putIfAbsent("x-correlation-id", UUID.randomUUID().toString());
@@ -211,7 +237,7 @@ class RestServicesTest {
             );
             var response = magdaMockConnection.sendRestRequest(restRequest);
             Assertions.assertNotNull(response);
-            Assertions.assertEquals(200, response.status());
+            Assertions.assertEquals(expectedStatus, response.status());
             JsonNode jsonBody = new ObjectMapper().readTree(response.body());
             Assertions.assertEquals(expectedMessage, jsonBody.get("message").textValue());
             Assertions.assertEquals(expectedMappingType, jsonBody.get("mappingType").textValue());
@@ -226,7 +252,8 @@ class RestServicesTest {
                 Map<String, String> headers,
                 String expectedMessage,
                 String expectedMappingType,
-                String expectedContentTypeHeader
+                String expectedContentTypeHeader,
+                Integer expectedStatus
         ) {
         }
 

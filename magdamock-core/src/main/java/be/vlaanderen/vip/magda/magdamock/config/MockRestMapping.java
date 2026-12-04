@@ -124,7 +124,10 @@ public record MockRestMapping(List<String> folderPath,
             new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get"), List.of(), "/v1/mobility/registrationsTitular", "GET", true),
 
             //voertuigkenmerken
-            new MockRestMapping(List.of("v1", "mobility", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobility/voertuigkenmerken", "GET")
+            new MockRestMapping(List.of("v1", "mobility", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobility/voertuigkenmerken", "GET"),
+
+            //roadvignette
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "partners", "me", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/partners/me", "GET")
     );
 
     // url parameters should be marked with {parameterName}
