@@ -36,7 +36,7 @@
     "expectedStatus": 404,
     "expectedMessage": "rest roadvignette partnerid mapping",
     "expectedMappingType": "default",
-    "expectedContentTypeHeader": "application/json"
+    "expectedContentTypeHeader": "application/problem+json"
   },
   {
     "path": "/v1/mobiliteit/roadvignette/partners/me",
@@ -47,6 +47,106 @@
     "expectedStatus": 404,
     "expectedMessage": "rest roadvignette partnerid mapping",
     "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "0123465749"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest mobiliteit financials mapping 0123465749",
+    "expectedMappingType": "specific",
     "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "OVO002949"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest mobiliteit financials mapping OVO002949",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "unknown"
+    },
+    "expectedStatus": 403,
+    "expectedMessage": "rest mobiliteit financials mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {},
+    "expectedStatus": 403,
+    "expectedMessage": "rest mobiliteit financials mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials/deposits",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "0123465749"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest mobiliteit deposits mapping 0123465749",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials/deposits",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "OVO002949"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest mobiliteit deposits mapping OVO002949",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials/deposits",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "unknown"
+    },
+    "expectedStatus": 403,
+    "expectedMessage": "rest mobiliteit deposits mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/financials/deposits",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {},
+    "expectedStatus": 403,
+    "expectedMessage": "rest mobiliteit deposits mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
   }
 ]
