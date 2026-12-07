@@ -1,0 +1,9 @@
+{
+  "response": {
+    "status": 404,
+    "headers": {
+      "Content-Type": "application/problem+json"
+    },
+    "jsonBody": {"message": "rest roadvignette orders orderid items mapping", "mappingType": "default"}
+  }
+}
