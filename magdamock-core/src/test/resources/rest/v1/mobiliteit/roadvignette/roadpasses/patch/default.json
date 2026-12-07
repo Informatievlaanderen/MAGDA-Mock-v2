@@ -1,0 +1,9 @@
+{
+  "response": {
+    "status": 403,
+    "headers": {
+      "Content-Type": "application/problem+json"
+    },
+    "jsonBody": {"message": "rest roadvignette roadpasses mapping PATCH", "mappingType": "default"}
+  }
+}

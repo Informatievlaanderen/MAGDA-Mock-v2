@@ -24,6 +24,13 @@
             <artifactId>magdamock-core</artifactId>
             <version>0.43.0-SNAPSHOT</version>
             <scope>compile</scope>
+            <exclusions>
+                <!-- servlet-api 6.0 (via wiremock-jetty12) overschrijft de Servlet 6.1 HttpServlet van Tomcat; zonder doPatch geeft elke PATCH een 501 -->
+                <exclusion>
+                    <groupId>jakarta.servlet</groupId>
+                    <artifactId>jakarta.servlet-api</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
