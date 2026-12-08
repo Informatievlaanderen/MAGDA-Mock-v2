@@ -398,35 +398,5 @@
     "expectedMessage": "rest mobility registrationsTitular mapping",
     "expectedMappingType": "default",
     "expectedContentTypeHeader": "application/json"
-  },
-  {
-    "path": "/v1/mobility/voertuigkenmerken",
-    "query": "nummerplaat=1ABC123",
-    "method": "GET",
-    "requestBody": "",
-    "headers": {},
-    "expectedMessage": "rest voertuigkenmerken nummerplaat mapping",
-    "expectedMappingType": "specific",
-    "expectedContentTypeHeader": "application/json"
-  },
-  {
-    "path": "/v1/mobility/voertuigkenmerken",
-    "query": "nummerplaat=unknown",
-    "method": "GET",
-    "requestBody": "",
-    "headers": {},
-    "expectedMessage": "rest voertuigkenmerken mapping",
-    "expectedMappingType": "default",
-    "expectedContentTypeHeader": "application/json"
-  },
-  {
-    "path": "/v1/mobility/voertuigkenmerken",
-    "query": "",
-    "method": "GET",
-    "requestBody": "",
-    "headers": {},
-    "expectedMessage": "rest voertuigkenmerken mapping",
-    "expectedMappingType": "default",
-    "expectedContentTypeHeader": "application/json"
   }
 ]

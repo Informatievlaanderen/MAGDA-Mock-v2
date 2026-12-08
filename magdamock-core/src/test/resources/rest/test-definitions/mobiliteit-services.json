@@ -16,6 +16,19 @@
     "path": "/v1/mobiliteit/roadvignette/orders",
     "query": "",
     "method": "POST",
+    "requestBody": "{\"reference\": \"ref-1\"}\n",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "0123465749"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest roadvignette orders mapping 0123465749 ref-1",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/orders",
+    "query": "",
+    "method": "POST",
     "requestBody": "",
     "headers": {
       "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "unknown"
@@ -248,6 +261,56 @@
     "expectedContentTypeHeader": "application/problem+json"
   },
 
+  {
+    "path": "/v1/mobiliteit/roadvignette/partners",
+    "query": "",
+    "method": "POST",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "0123465749"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest roadvignette partnerid mapping 0123465749",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/partners",
+    "query": "",
+    "method": "POST",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "OVO002949"
+    },
+    "expectedStatus": 200,
+    "expectedMessage": "rest roadvignette partnerid mapping OVO002949",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/partners",
+    "query": "",
+    "method": "POST",
+    "requestBody": "",
+    "headers": {
+      "X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id": "unknown"
+    },
+    "expectedStatus": 404,
+    "expectedMessage": "rest roadvignette partnerid mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
+  },
+  {
+    "path": "/v1/mobiliteit/roadvignette/partners",
+    "query": "",
+    "method": "POST",
+    "requestBody": "",
+    "headers": {},
+    "expectedStatus": 404,
+    "expectedMessage": "rest roadvignette partnerid mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/problem+json"
+  },
   {
     "path": "/v1/mobiliteit/roadvignette/partners/me",
     "query": "",
@@ -825,5 +888,35 @@
     "expectedMessage": "rest roadvignette roadpasses mapping PATCH",
     "expectedMappingType": "default",
     "expectedContentTypeHeader": "application/problem+json"
+  },
+  {
+    "path": "/v1/mobiliteit/voertuigkenmerken",
+    "query": "nummerplaat=1ABC123",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {},
+    "expectedMessage": "rest voertuigkenmerken nummerplaat mapping",
+    "expectedMappingType": "specific",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/voertuigkenmerken",
+    "query": "nummerplaat=unknown",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {},
+    "expectedMessage": "rest voertuigkenmerken mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/json"
+  },
+  {
+    "path": "/v1/mobiliteit/voertuigkenmerken",
+    "query": "",
+    "method": "GET",
+    "requestBody": "",
+    "headers": {},
+    "expectedMessage": "rest voertuigkenmerken mapping",
+    "expectedMappingType": "default",
+    "expectedContentTypeHeader": "application/json"
   }
 ]
