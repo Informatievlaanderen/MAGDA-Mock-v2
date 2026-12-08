@@ -139,6 +139,7 @@ public record MockRestMapping(List<String> folderPath,
 
 
             //roadvignette
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "partners", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/partners", "POST"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "partners", "me", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/partners/me", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/deposits", "GET"),
