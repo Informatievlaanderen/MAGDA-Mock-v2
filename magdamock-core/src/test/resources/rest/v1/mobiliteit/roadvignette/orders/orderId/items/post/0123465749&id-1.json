@@ -1,0 +1,6 @@
+{
+  "response": {
+    "status": 200,
+    "jsonBody": {"message": "rest roadvignette orders orderid items mapping 0123465749", "mappingType": "specific"}
+  }
+}

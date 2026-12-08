@@ -124,7 +124,31 @@ public record MockRestMapping(List<String> folderPath,
             new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get"), List.of(), "/v1/mobility/registrationsTitular", "GET", true),
 
             //voertuigkenmerken
-            new MockRestMapping(List.of("v1", "mobility", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobility/voertuigkenmerken", "GET")
+            new MockRestMapping(List.of("v1", "mobility", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobility/voertuigkenmerken", "GET"),
+
+            //roadvignette orders
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/orders", "POST"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/orders", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId")), "/v1/mobiliteit/roadvignette/orders/{orderId}", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "delete"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId")), "/v1/mobiliteit/roadvignette/orders/{orderId}", "DELETE"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "items", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId"), RestBodyParameter.of("type"), RestBodyParameter.of("/licensePlate/value")), "/v1/mobiliteit/roadvignette/orders/{orderId}/items", "POST"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "items", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId")), "/v1/mobiliteit/roadvignette/orders/{orderId}/items", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "items", "orderItemId", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId"), RestPathParameter.of("orderItemId")), "/v1/mobiliteit/roadvignette/orders/{orderId}/items/{orderItemId}", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "items", "orderItemId", "delete"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId"), RestPathParameter.of("orderItemId")), "/v1/mobiliteit/roadvignette/orders/{orderId}/items/{orderItemId}", "DELETE"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "submission", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId")), "/v1/mobiliteit/roadvignette/orders/{orderId}/submission", "POST"),
+
+
+            //roadvignette
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "partners", "me", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/partners/me", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/deposits", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestBodyParameter.of("amount")), "/v1/mobiliteit/roadvignette/financials/deposits", "POST"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/settlements", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("settlementId")), "/v1/mobiliteit/roadvignette/financials/settlements/{settlementId}", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "settlementId", "orders", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("settlementId")), "/v1/mobiliteit/roadvignette/financials/settlements/{settlementId}/orders", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "roadpasses", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/roadpasses", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "roadpasses", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("roadpassCode")), "/v1/mobiliteit/roadvignette/roadpasses/{roadpassCode}", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "roadpasses", "patch"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("roadpassCode")), "/v1/mobiliteit/roadvignette/roadpasses/{roadpassCode}", "PATCH")
     );
 
     // url parameters should be marked with {parameterName}
