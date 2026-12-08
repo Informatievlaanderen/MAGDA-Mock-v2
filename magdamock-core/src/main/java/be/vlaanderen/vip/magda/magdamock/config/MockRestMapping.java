@@ -124,10 +124,10 @@ public record MockRestMapping(List<String> folderPath,
             new MockRestMapping(List.of("v1", "mobility", "registrationsTitular", "get"), List.of(), "/v1/mobility/registrationsTitular", "GET", true),
 
             //voertuigkenmerken
-            new MockRestMapping(List.of("v1", "mobility", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobility/voertuigkenmerken", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "voertuigkenmerken", "get"), List.of(RestQueryParameter.of("nummerplaat")), "/v1/mobiliteit/voertuigkenmerken", "GET"),
 
             //roadvignette orders
-            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/orders", "POST"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestBodyParameter.of("reference")), "/v1/mobiliteit/roadvignette/orders", "POST"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/orders", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId")), "/v1/mobiliteit/roadvignette/orders/{orderId}", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "orders", "orderId", "delete"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("orderId")), "/v1/mobiliteit/roadvignette/orders/{orderId}", "DELETE"),
@@ -144,7 +144,7 @@ public record MockRestMapping(List<String> folderPath,
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/deposits", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "deposits", "post"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestBodyParameter.of("amount")), "/v1/mobiliteit/roadvignette/financials/deposits", "POST"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/financials/settlements", "GET"),
-            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("settlementId")), "/v1/mobiliteit/roadvignette/financials/settlements/{settlementId}", "GET"),
+            new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "settlementId", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("settlementId")), "/v1/mobiliteit/roadvignette/financials/settlements/{settlementId}", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "financials", "settlements", "settlementId", "orders", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("settlementId")), "/v1/mobiliteit/roadvignette/financials/settlements/{settlementId}/orders", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "roadpasses", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id")), "/v1/mobiliteit/roadvignette/roadpasses", "GET"),
             new MockRestMapping(List.of("v1", "mobiliteit", "roadvignette", "roadpasses", "get"), List.of(RestHeaderParameter.of("X-MagdaMock-Mobiliteit-Roadvignette-Partner-Id"), RestPathParameter.of("roadpassCode")), "/v1/mobiliteit/roadvignette/roadpasses/{roadpassCode}", "GET"),
